@@ -6,8 +6,36 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		050B90B130B5100200FD6A96 /* ARCHITECTURE.md in Resources */ = {isa = PBXBuildFile; fileRef = 050B90B030B50FE900FD6A96 /* ARCHITECTURE.md */; };
+		050B90C830B513C100FD6A96 /* ModelDictionary.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 050B90BB30B513C100FD6A96 /* ModelDictionary.cpp */; };
+		050B90C930B513C100FD6A96 /* ModelNode.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 050B90C130B513C100FD6A96 /* ModelNode.cpp */; };
+		050B90CA30B513C100FD6A96 /* SWModelNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050B90C430B513C100FD6A96 /* SWModelNode.swift */; };
+		050B90CB30B513C100FD6A96 /* ModelMetadata.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 050B90BE30B513C100FD6A96 /* ModelMetadata.cpp */; };
+		050B90CC30B513C100FD6A96 /* ModelRoot.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 050B90B330B513C100FD6A96 /* ModelRoot.cpp */; };
+		050B90CD30B513C100FD6A96 /* ModelArray.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 050B90B830B513C100FD6A96 /* ModelArray.cpp */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		050B907530B4F45500FD6A96 /* testAMF.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = testAMF.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		050B90B030B50FE900FD6A96 /* ARCHITECTURE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = ARCHITECTURE.md; sourceTree = "<group>"; };
+		050B90B230B513C100FD6A96 /* ModelRoot.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ModelRoot.hpp; sourceTree = "<group>"; };
+		050B90B330B513C100FD6A96 /* ModelRoot.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ModelRoot.cpp; sourceTree = "<group>"; };
+		050B90B430B513C100FD6A96 /* ModelRootPtr.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ModelRootPtr.hpp; sourceTree = "<group>"; };
+		050B90B630B513C100FD6A96 /* AMF.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = AMF.hpp; sourceTree = "<group>"; };
+		050B90B730B513C100FD6A96 /* ModelArray.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ModelArray.hpp; sourceTree = "<group>"; };
+		050B90B830B513C100FD6A96 /* ModelArray.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ModelArray.cpp; sourceTree = "<group>"; };
+		050B90B930B513C100FD6A96 /* ModelArrayPtr.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ModelArrayPtr.hpp; sourceTree = "<group>"; };
+		050B90BA30B513C100FD6A96 /* ModelDictionary.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ModelDictionary.hpp; sourceTree = "<group>"; };
+		050B90BB30B513C100FD6A96 /* ModelDictionary.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ModelDictionary.cpp; sourceTree = "<group>"; };
+		050B90BC30B513C100FD6A96 /* ModelDictionaryPtr.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ModelDictionaryPtr.hpp; sourceTree = "<group>"; };
+		050B90BD30B513C100FD6A96 /* ModelMetadata.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ModelMetadata.hpp; sourceTree = "<group>"; };
+		050B90BE30B513C100FD6A96 /* ModelMetadata.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ModelMetadata.cpp; sourceTree = "<group>"; };
+		050B90BF30B513C100FD6A96 /* ModelMetadataPtr.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ModelMetadataPtr.hpp; sourceTree = "<group>"; };
+		050B90C030B513C100FD6A96 /* ModelNode.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ModelNode.hpp; sourceTree = "<group>"; };
+		050B90C130B513C100FD6A96 /* ModelNode.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ModelNode.cpp; sourceTree = "<group>"; };
+		050B90C230B513C100FD6A96 /* ModelNodePtr.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ModelNodePtr.hpp; sourceTree = "<group>"; };
+		050B90C430B513C100FD6A96 /* SWModelNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SWModelNode.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -45,6 +73,8 @@
 		050B906C30B4F45500FD6A96 = {
 			isa = PBXGroup;
 			children = (
+				050B90C730B513C100FD6A96 /* libAMF */,
+				050B90B030B50FE900FD6A96 /* ARCHITECTURE.md */,
 				050B907730B4F45500FD6A96 /* testAMF */,
 				050B907630B4F45500FD6A96 /* Products */,
 			);
@@ -56,6 +86,62 @@
 				050B907530B4F45500FD6A96 /* testAMF.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		050B90B530B513C100FD6A96 /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				050B90B230B513C100FD6A96 /* ModelRoot.hpp */,
+				050B90B330B513C100FD6A96 /* ModelRoot.cpp */,
+				050B90B430B513C100FD6A96 /* ModelRootPtr.hpp */,
+			);
+			path = Root;
+			sourceTree = "<group>";
+		};
+		050B90C330B513C100FD6A96 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				050B90B530B513C100FD6A96 /* Root */,
+				050B90B630B513C100FD6A96 /* AMF.hpp */,
+				050B90B730B513C100FD6A96 /* ModelArray.hpp */,
+				050B90B830B513C100FD6A96 /* ModelArray.cpp */,
+				050B90B930B513C100FD6A96 /* ModelArrayPtr.hpp */,
+				050B90BA30B513C100FD6A96 /* ModelDictionary.hpp */,
+				050B90BB30B513C100FD6A96 /* ModelDictionary.cpp */,
+				050B90BC30B513C100FD6A96 /* ModelDictionaryPtr.hpp */,
+				050B90BD30B513C100FD6A96 /* ModelMetadata.hpp */,
+				050B90BE30B513C100FD6A96 /* ModelMetadata.cpp */,
+				050B90BF30B513C100FD6A96 /* ModelMetadataPtr.hpp */,
+				050B90C030B513C100FD6A96 /* ModelNode.hpp */,
+				050B90C130B513C100FD6A96 /* ModelNode.cpp */,
+				050B90C230B513C100FD6A96 /* ModelNodePtr.hpp */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		050B90C530B513C100FD6A96 /* Swift */ = {
+			isa = PBXGroup;
+			children = (
+				050B90C430B513C100FD6A96 /* SWModelNode.swift */,
+			);
+			path = Swift;
+			sourceTree = "<group>";
+		};
+		050B90C630B513C100FD6A96 /* Wrappers */ = {
+			isa = PBXGroup;
+			children = (
+				050B90C530B513C100FD6A96 /* Swift */,
+			);
+			path = Wrappers;
+			sourceTree = "<group>";
+		};
+		050B90C730B513C100FD6A96 /* libAMF */ = {
+			isa = PBXGroup;
+			children = (
+				050B90C330B513C100FD6A96 /* Model */,
+				050B90C630B513C100FD6A96 /* Wrappers */,
+			);
+			path = libAMF;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -122,6 +208,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				050B90B130B5100200FD6A96 /* ARCHITECTURE.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -132,6 +219,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				050B90C830B513C100FD6A96 /* ModelDictionary.cpp in Sources */,
+				050B90C930B513C100FD6A96 /* ModelNode.cpp in Sources */,
+				050B90CA30B513C100FD6A96 /* SWModelNode.swift in Sources */,
+				050B90CB30B513C100FD6A96 /* ModelMetadata.cpp in Sources */,
+				050B90CC30B513C100FD6A96 /* ModelRoot.cpp in Sources */,
+				050B90CD30B513C100FD6A96 /* ModelArray.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -162,6 +255,8 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.avante-technology.testAMF";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "testAMF/testAMF-Bridging-Header.h";
+				SWIFT_OBJC_INTEROP_MODE = objcxx;
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
@@ -190,6 +285,8 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.avante-technology.testAMF";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "testAMF/testAMF-Bridging-Header.h";
+				SWIFT_OBJC_INTEROP_MODE = objcxx;
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;

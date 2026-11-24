@@ -11,7 +11,7 @@ import SwiftUI
 struct testAMFApp: App {
     var body: some Scene {
         DocumentGroup(newDocument: testAMFDocument()) { file in
-            ContentView(document: file.$document)
+            ContentView(document: file.document)
         }
     }
 }

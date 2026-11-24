@@ -7,33 +7,22 @@
 
 import SwiftUI
 import UniformTypeIdentifiers
+import CxxStdlib
 
-extension UTType {
-    static var exampleText: UTType {
-        UTType(importedAs: "com.example.plain-text")
+struct testAMFDocument: FileDocument, @unchecked Sendable {
+    static var readableContentTypes: [UTType] { [.plainText] }
+    
+    let rootPtr: AMF.ModelRootPtr
+    
+    init() {
+        self.rootPtr = AMF.ModelRoot.create(std.string("millimeter"), std.string("1.2"))
     }
-}
-
-struct testAMFDocument: FileDocument {
-    var text: String
-
-    init(text: String = "Hello, world!") {
-        self.text = text
-    }
-
-    static var readableContentTypes: [UTType] { [.exampleText] }
-
+    
     init(configuration: ReadConfiguration) throws {
-        guard let data = configuration.file.regularFileContents,
-              let string = String(data: data, encoding: .utf8)
-        else {
-            throw CocoaError(.fileReadCorruptFile)
-        }
-        text = string
+        self.rootPtr = AMF.ModelRoot.create(std.string("millimeter"), std.string("1.2"))
     }
     
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-        let data = text.data(using: .utf8)!
-        return .init(regularFileWithContents: data)
+        return FileWrapper(regularFileWithContents: Data())
     }
 }
