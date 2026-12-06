@@ -1,0 +1,11 @@
+Rough out the ModelRoot class.
+
+Consider the implementation of ModelNodeFactory.  In order to manage memory "correctly" on a per-document basis, we will either need a per-document instance of ModelNodeFactory so that all of its classIDs can be disposed when the document is disposed, or we will need ModelNodeFactory to manage its classIDs for multiple documents at once.
+
+Consider the architecture of an AMF reader class.
+
+Implement ModelUnknown.
+
+Update the swift wrapper.
+
+Build a hierarchical viewer for the document outline.

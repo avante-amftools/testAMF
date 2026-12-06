@@ -29,11 +29,12 @@ namespace AMF {
         size_t count() const { return items_.size(); }
         ConstModelNodePtr at(size_t index) const { return items_.at(index); }
         
-    private:
+    protected:
         friend class ModelFactory;
         ModelArray(std::string namespaceID, std::string typeID)
         : ModelNode(std::move(namespaceID), std::move(typeID)) {}
         
+    private:
         std::vector<ModelNodePtr> items_;
     };
     

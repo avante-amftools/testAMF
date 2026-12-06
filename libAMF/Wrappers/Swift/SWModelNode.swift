@@ -37,7 +37,7 @@ public final class SWModelNode: Identifiable {
     }
     
     public static func attachRoot(_ rootPtr: AMF.ModelRootPtr) -> SWModelNode {
-        let nodePtr = AMF.ModelRoot.toNode(rootPtr)
+        let nodePtr = AMF.ModelRoot.asModelNode(rootPtr)
         nodePtr.pointee.setRawChangeCallback(nil) { _, changedCppNode in
             guard let changedCppNode else { return }
             let address = changedCppNode.address()
@@ -47,7 +47,7 @@ public final class SWModelNode: Identifiable {
         }
         return resolve(nodePtr)
     }
-
+    
     private static func handleCppChange(address: UInt) {
         let key = NSNumber(value: address)
         if let wrapper = cache.object(forKey: key) {
@@ -55,7 +55,7 @@ public final class SWModelNode: Identifiable {
             wrapper.parent?.sync()
         }
     }
-
+    
     private init(cppNode: AMF.ModelNodePtr) {
         self.cppNode = cppNode
         let ref = cppNode.pointee

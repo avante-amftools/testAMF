@@ -7,32 +7,35 @@
 
 #pragma once
 #include <string>
-#include "ModelNode.hpp"
+#include "ModelArray.hpp"
 #include "ModelRootPtr.hpp"
 
 namespace AMF {
     
-    class AMF_REF_TYPE ModelRoot : public ModelNode {
+    class AMF_REF_TYPE ModelRoot : public ModelArray {
+    private:
+        typedef ModelArray super;
+        
     public:
-        static ModelRootPtr create(std::string unit = "millimeter", std::string version = "1.2") {
-            auto root = createInstance<ModelRoot>();
-            root->setMetadataValue("unit", std::move(unit));
-            root->setMetadataValue("version", std::move(version));
-            return root;
-        }
+        static constexpr std::string_view ClassID = "amf";
+        
+        // "Magic" downcasting for swift.
+        
+        static ModelNodePtr asModelNode(const ModelRootPtr& root) { return root; }
 
-        static ModelNodePtr toNode(const ModelRootPtr& root) { return root; }
-                
+        // Attribute accessors
+            
+        /*
         const std::string unit() const { return metadataValue("unit"); }
         void setUnit(std::string unit) { setMetadataValue("unit", std::move(unit)); }
         
         const std::string version() const { return metadataValue("version"); }
         void setVersion(std::string version) { setMetadataValue("version", std::move(version)); }
+         */
                 
     protected:
-        friend class ModelNode;
-
-        ModelRoot() : ModelNode("", "amf") {}
+        ModelRoot(const std::string_view classID = ClassID)
+        : super(classID) { }
     };
     
 } // namespace AMF
