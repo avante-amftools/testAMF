@@ -5,7 +5,11 @@
 //  Created by Ron Aldrich on 11/23/26.
 //
 
+#include "StringHelper.hpp"
+
 #include "ModelNode.hpp"
-#include "ModelRoot.hpp"
+#include "ModelNodeFactory.hpp"
 #include "ModelArray.hpp"
-#include "ModelDictionary.hpp"
+#include "ModelMetadata.hpp"
+#include "ModelRoot.hpp"
+#include "ModelUnknown.hpp"

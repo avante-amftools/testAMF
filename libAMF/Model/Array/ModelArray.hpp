@@ -176,9 +176,37 @@ namespace AMF {
         }
         
         size_t count() const { return items_.size(); }
-        ConstModelNodePtr at(size_t index) const { return items_.at(index); }
         
-        // ToDo: Add
+        ConstModelNodePtr constAt(size_t index) const { return items_.at(index); }
+        ModelNodePtr at(size_t index) { return items_.at(index); }
+        
+        void append(const ModelNodePtr& item) {
+            if (!item) return;
+            
+            // Detach from any previous parent first
+            if (auto oldParent = item->parent()) {
+                if (auto oldArray = ModelArray::cast(oldParent)) {
+                    oldArray->remove(item);
+                }
+            }
+            
+            items_.push_back(item);
+            item->setParent(selfPtr());
+            notifyChanged();
+        }
+        
+        bool remove(const ModelNodePtr& item) {
+            if (!item) return false;
+            
+            auto it = std::find(items_.begin(), items_.end(), item);
+            if (it == items_.end()) return false;
+            
+            items_.erase(it);
+            item->setParent(nullptr);
+            notifyChanged();
+            return true;
+        }
+
     public:
         ModelArray(const std::string_view classID)
         : super(classID) { }

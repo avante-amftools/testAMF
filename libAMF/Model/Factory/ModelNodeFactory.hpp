@@ -14,6 +14,8 @@
 #include <unordered_set>
 
 #include "ModelNode.hpp"
+#include "ModelRoot.hpp"
+#include "ModelUnknown.hpp"
 
 namespace AMF {
     
@@ -38,27 +40,26 @@ namespace AMF {
         }
         
         // Main entry point for the XML parser
-        ModelNodePtr createNode(std::string_view fullClassID) {
-            std::string_view internedID = intern(fullClassID);
+        ModelNodePtr createNode(ModelRoot& root, std::string_view rawClassID) const {
+            std::string_view internedID = root.internClassID(rawClassID);
             
             // 1. Exact match: {namespaceID}:{typeID}:{subtypeID}
             if (auto it = registry_.find(internedID); it != registry_.end()) {
                 return it->second(internedID);
             }
             
-            // 2. Fallback match: {namespaceID}:{typeID} (if a subtypeID was present)
+            // 2. Fallback match: {namespaceID}:{typeID}
             std::string_view baseClassID = stripSubtype(internedID);
             if (baseClassID != internedID) {
                 if (auto it = registry_.find(baseClassID); it != registry_.end()) {
-                    // Pass full internedID so the fallback instance preserves its subtypeID
                     return it->second(internedID);
                 }
             }
             
-            // 3. Final fallback: ModelUnknown (parser can then attach raw XML to it)
-            return createUnknownNode(internedID);
+            // 3. Final fallback: ModelUnknown
+            return ModelUnknown::create(internedID);
         }
-        
+
     private:
         // Guarantees stable memory backing for ModelNode::classID_ (std::string_view)
         std::string_view intern(std::string_view sv) {

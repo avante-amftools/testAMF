@@ -17,15 +17,27 @@ struct ContentView: View {
     }
     
     var body: some View {
-        Form {
-            TextField("Name", text: Binding(
-                get: { rootNode.name },
-                set: { rootNode.setName($0) }
-            ))
-            
-            LabeledContent("Metadata Count", value: "\(rootNode.metadatas.count)")
+        List {
+            OutlineGroup(rootNode, children: \.children) { node in
+                HStack {
+                    Text(node.elementID)
+                        .fontWeight(.medium)
+                    if !node.title.isEmpty {
+                        Text("(\(node.title))")
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if node.isNonConformant {
+                        Label("Non-Conformant", systemImage: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.orange)
+                        Button(role: .destructive) {
+                            node.removeFromParent()
+                        } label: {
+                            Image(systemName: "trash")
+                        }
+                    }
+                }
+            }
         }
-        .padding()
-        .frame(minWidth: 350, minHeight: 200)
     }
 }

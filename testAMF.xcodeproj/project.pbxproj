@@ -14,6 +14,9 @@
 		050B914430C52FB900FD6A96 /* ModelMetadata.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 050B914330C52FB900FD6A96 /* ModelMetadata.cpp */; };
 		050B914930C53F1700FD6A96 /* ModelNodeFactory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 050B914830C53F1700FD6A96 /* ModelNodeFactory.cpp */; };
 		050B914B30C542E700FD6A96 /* Next Steps.txt in Resources */ = {isa = PBXBuildFile; fileRef = 050B914A30C542DB00FD6A96 /* Next Steps.txt */; };
+		053B0C7B30C60D6800A14311 /* ModelUnknown.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 053B0C7A30C60D6800A14311 /* ModelUnknown.cpp */; };
+		053B0C7C30C6101300A14311 /* SWModelNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050B90C430B513C100FD6A96 /* SWModelNode.swift */; };
+		053B0C8630C6154300A14311 /* String+string_view.swift in Sources */ = {isa = PBXBuildFile; fileRef = 053B0C8530C6153300A14311 /* String+string_view.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -48,6 +51,10 @@
 		050B914730C53F1700FD6A96 /* ModelNodeFactory.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ModelNodeFactory.hpp; sourceTree = "<group>"; };
 		050B914830C53F1700FD6A96 /* ModelNodeFactory.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ModelNodeFactory.cpp; sourceTree = "<group>"; };
 		050B914A30C542DB00FD6A96 /* Next Steps.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Next Steps.txt"; sourceTree = "<group>"; };
+		053B0C7930C60D6800A14311 /* ModelUnknown.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ModelUnknown.hpp; sourceTree = "<group>"; };
+		053B0C7A30C60D6800A14311 /* ModelUnknown.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ModelUnknown.cpp; sourceTree = "<group>"; };
+		053B0C8230C614CC00A14311 /* StringHelper.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = StringHelper.hpp; sourceTree = "<group>"; };
+		053B0C8530C6153300A14311 /* String+string_view.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+string_view.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -120,6 +127,7 @@
 				050B912730C4A1D500FD6A96 /* Metadata */,
 				050B911E30C47E9500FD6A96 /* Element */,
 				050B90B530B513C100FD6A96 /* Root */,
+				053B0C7830C60D4700A14311 /* Unknown */,
 				050B914C30C5FC0D00FD6A96 /* Dead Code */,
 			);
 			path = Model;
@@ -144,6 +152,7 @@
 		050B90C730B513C100FD6A96 /* libAMF */ = {
 			isa = PBXGroup;
 			children = (
+				053B0C7D30C611F600A14311 /* Utility */,
 				050B90C330B513C100FD6A96 /* Model */,
 				050B90C630B513C100FD6A96 /* Wrappers */,
 			);
@@ -206,6 +215,24 @@
 				050B90C230B513C100FD6A96 /* xModelNodePtr.hpp */,
 			);
 			path = "Dead Code";
+			sourceTree = "<group>";
+		};
+		053B0C7830C60D4700A14311 /* Unknown */ = {
+			isa = PBXGroup;
+			children = (
+				053B0C7930C60D6800A14311 /* ModelUnknown.hpp */,
+				053B0C7A30C60D6800A14311 /* ModelUnknown.cpp */,
+			);
+			path = Unknown;
+			sourceTree = "<group>";
+		};
+		053B0C7D30C611F600A14311 /* Utility */ = {
+			isa = PBXGroup;
+			children = (
+				053B0C8530C6153300A14311 /* String+string_view.swift */,
+				053B0C8230C614CC00A14311 /* StringHelper.hpp */,
+			);
+			path = Utility;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -285,6 +312,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				050B914930C53F1700FD6A96 /* ModelNodeFactory.cpp in Sources */,
+				053B0C7C30C6101300A14311 /* SWModelNode.swift in Sources */,
+				053B0C8630C6154300A14311 /* String+string_view.swift in Sources */,
+				053B0C7B30C60D6800A14311 /* ModelUnknown.cpp in Sources */,
 				050B914430C52FB900FD6A96 /* ModelMetadata.cpp in Sources */,
 				050B912630C47F7600FD6A96 /* ModelNode.cpp in Sources */,
 				050B90CC30B513C100FD6A96 /* ModelRoot.cpp in Sources */,

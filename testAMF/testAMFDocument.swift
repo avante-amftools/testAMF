@@ -7,22 +7,44 @@
 
 import SwiftUI
 import UniformTypeIdentifiers
-import CxxStdlib
 
-struct testAMFDocument: FileDocument, @unchecked Sendable {
-    static var readableContentTypes: [UTType] { [.plainText] }
+extension UTType {
+    static var amfDocument: UTType {
+        UTType(importedAs: "org.astm.amf", conformingTo: .xml)
+    }
+}
+
+final class testAMFDocument: ReferenceFileDocument {
+    typealias Snapshot = Data
+    
+    static var readableContentTypes: [UTType] { [.amfDocument, .xml] }
     
     let rootPtr: AMF.ModelRootPtr
+    let rootNode: SWModelNode
     
     init() {
-        self.rootPtr = AMF.ModelRoot.create(std.string("millimeter"), std.string("1.2"))
+        let root = AMF.ModelRoot.create()
+        self.rootPtr = root
+        self.rootNode = MainActor.assumeIsolated {
+            SWModelNode.attachRoot(root)
+        }
+    }
+
+    required init(configuration: ReadConfiguration) throws {
+        // Placeholder until AMFReader is wired up
+        let root = AMF.ModelRoot.create()
+        self.rootPtr = root
+        self.rootNode = MainActor.assumeIsolated {
+            SWModelNode.attachRoot(root)
+        }
     }
     
-    init(configuration: ReadConfiguration) throws {
-        self.rootPtr = AMF.ModelRoot.create(std.string("millimeter"), std.string("1.2"))
+    func snapshot(contentType: UTType) throws -> Data {
+        // Placeholder until XML serializer is wired up
+        return Data()
     }
     
-    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-        return FileWrapper(regularFileWithContents: Data())
+    func fileWrapper(snapshot: Data, configuration: WriteConfiguration) throws -> FileWrapper {
+        return FileWrapper(regularFileWithContents: snapshot)
     }
 }

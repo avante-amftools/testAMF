@@ -7,35 +7,48 @@
 
 #pragma once
 #include <string>
+#include <string_view>
+#include <unordered_set>
 #include "ModelArray.hpp"
 #include "ModelRootPtr.hpp"
 
 namespace AMF {
-    
     class AMF_REF_TYPE ModelRoot : public ModelArray {
     private:
         typedef ModelArray super;
         
-    public:
-        static constexpr std::string_view ClassID = "amf";
+        struct StringHash {
+            using is_transparent = void;
+            size_t operator()(std::string_view sv) const {
+                return std::hash<std::string_view>{}(sv);
+            }
+        };
         
-        // "Magic" downcasting for swift.
+        // Held in a helper base so it initializes before ModelArray and destroys AFTER ModelArray
+        struct PoolHolder {
+            std::unordered_set<std::string, StringHash, std::equal_to<>> pool_;
+        };
+        
+    public:
+        static constexpr std::string_view ClassID = "<amf>:amf";
+        
+        static ModelRootPtr create() {
+            return ModelRootPtr(new ModelRoot());
+        }
         
         static ModelNodePtr asModelNode(const ModelRootPtr& root) { return root; }
-
-        // Attribute accessors
-            
-        /*
-        const std::string unit() const { return metadataValue("unit"); }
-        void setUnit(std::string unit) { setMetadataValue("unit", std::move(unit)); }
         
-        const std::string version() const { return metadataValue("version"); }
-        void setVersion(std::string version) { setMetadataValue("version", std::move(version)); }
-         */
-                
+        // Interns a dynamic classID for the lifetime of this ModelRoot document
+        std::string_view internClassID(std::string_view rawClassID) {
+            auto [it, inserted] = holder_.pool_.emplace(rawClassID);
+            return *it;
+        }
+        
     protected:
         ModelRoot(const std::string_view classID = ClassID)
-        : super(classID) { }
+        : super(classID) {}
+        
+    private:
+        PoolHolder holder_;
     };
-    
-} // namespace AMF
+}

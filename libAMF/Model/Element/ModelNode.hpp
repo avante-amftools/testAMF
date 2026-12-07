@@ -14,8 +14,6 @@
 #include <vector>
 #include "ModelNodePtr.hpp"
 
-// If the environment supports swift, make sure our classes also support it.
-
 #if __has_include(<swift/bridging>)
 #include <swift/bridging>
 #define AMF_REF_TYPE SWIFT_IMMORTAL_REFERENCE
@@ -24,11 +22,10 @@
 #endif
 
 namespace AMF {
-    // The namespace used for elements which are fully described within the AMF specification.
-    
     constexpr std::string_view DefaultNamespace = "<amf>";
     
     class AMF_REF_TYPE ModelNode {
+        friend class ModelArray;
         
     public:
         using ChangeCallback = std::function<void(const ModelNodePtr&)>;
@@ -50,65 +47,71 @@ namespace AMF {
         
         virtual ~ModelNode() = default;
         
-        // No copy constructor.
+        // No copy constructor or assignment operator.
         ModelNode(const ModelNode&) = delete;
-        
-        // No assignment operator.
         ModelNode& operator=(const ModelNode&) = delete;
         
-        // Object identity (for default sorting).
-        //   Question: Should we be overloading comparison operators for this?
-        
+        // Object identity
         uintptr_t address() const { return reinterpret_cast<uintptr_t>(this); }
         
+        // Tree hierarchy
+        ModelNodePtr selfPtr() const { return self_.lock(); }
+        ModelNodePtr parent() const { return parent_.lock(); }
+        
         // Immutable schema identity
-        
-        // classID is a string of the form {namespaceID}:{typeID}:{subtypeID}
-        //  with :{subtypeID} being optional.
-        //
-        // classIDs are used within the class factory to determine which object
-        //  class is to be constructed.
-        //
-        //  TBD: There may be certain cases in which the type of object required
-        //       is also determined by the object's location in the AMF document
-        //       heirarchy, so we may need the object factory to be able to take
-        //       this into consideration.
-        //
-        //  in the case of the default <amf> namespace, {subtypeID} will be unused.
-        //  in the case of other namespaces, {subtypeID} will be optional, allowing
-        //  <{namespace}:metadata> to be subclassed.
-        
         const std::string_view classID() const { return classID_; }
-        
         const std::string_view namespaceID() const;
-        
         const std::string_view typeID() const;
-        
         const std::string_view subtypeID() const;
-        
-        // classID converted to an element name, suitable for encoding
-        //  into an AMF document.  {namespace} is stripped if == <amf>.
-        //  {subtypeID} is stripped always.
-        
-        //  Note: This method is also used when constructing the outline view,
-        //        to display the basic structure of an AMF document.
-        
         const std::string elementID() const;
         
-        // When constructing the outline view, sub-classes can annotate
-        //  the view with an optional title, which if provided be appended to
-        //  the elementID as " ({title})".
+        // Mutable content & UI presentation
+        std::string value() const { return value_; }
         
-        virtual const std::string title()
-        { return ""; }
+        void setValue(std::string newValue) {
+            if (value_ == newValue) return;
+            value_ = std::move(newValue);
+            notifyChanged();
+        }
+        
+        virtual const std::string title() const {
+            return value_;
+        }
         
     protected:
         ModelNode(const std::string_view classID)
-        : classID_(std::move(classID)) { }
+        : classID_(classID) { }
+        
+        // Helper for subclass factory methods to bind self_ upon shared_ptr creation
+        template <typename T, typename... Args>
+        static std::shared_ptr<T> makeNode(Args&&... args) {
+            std::shared_ptr<T> ptr(new T(std::forward<Args>(args)...));
+            ptr->self_ = ptr;
+            return ptr;
+        }
+        
+        void setParent(const ModelNodePtr& newParent) {
+            parent_ = newParent;
+        }
+        
+        void notifyChanged() {
+            ModelNodePtr self = self_.lock();
+            if (!self) return;
+            
+            ModelNodePtr current = self;
+            while (current) {
+                if (current->changeCallback_) {
+                    current->changeCallback_(self);
+                }
+                current = current->parent_.lock();
+            }
+        }
         
     private:
         ChangeCallback changeCallback_;
-
         const std::string_view classID_;
+        ModelNodeWeakPtr self_;
+        ModelNodeWeakPtr parent_;
+        std::string value_;
     };
 }

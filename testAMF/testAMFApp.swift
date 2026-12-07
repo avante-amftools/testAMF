@@ -10,8 +10,9 @@ import SwiftUI
 @main
 struct testAMFApp: App {
     var body: some Scene {
-        DocumentGroup(newDocument: testAMFDocument()) { file in
+        DocumentGroup(newDocument: { testAMFDocument() }) { file in
             ContentView(document: file.document)
         }
     }
 }
+
